@@ -6,64 +6,355 @@
   <title>بوابة التحميلات الشخصية - بعد الفورمات</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-hover: #273549;
+      --bg: #0b1120;
+      --surface: rgba(30, 41, 59, 0.72);
+      --surface-elevated: #1e293b;
+      --card-hover: #243349;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --danger: #ef4444;
-      --border: #334155;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 24px; min-height: 100vh; }
-    .container { max-width: 1050px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-    h1 { font-size: 1.5rem; }
-    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
-    button, .btn {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
-      transition: 0.15s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
     }
-    button:hover, .btn:hover { background: var(--card-hover); }
-    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
-    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-    .btn-danger:hover { border-color: var(--danger); color: #fca5a5; }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-    input, select, textarea {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 9px 12px; border-radius: 8px; font-size: 0.9rem; outline: none;
+
+    body {
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      padding: 28px 20px 48px;
+      min-height: 100vh;
     }
-    input:focus, select:focus { border-color: var(--accent); }
-    .search-box { flex: 1; min-width: 220px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 20px 22px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button,
+    .btn {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:hover,
+    .btn:hover {
+      background: var(--card-hover);
+      border-color: rgba(148, 163, 184, 0.32);
+      transform: translateY(-1px);
+    }
+
+    button:active,
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #06101d;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #7dd3fc, #0ea5e9);
+      color: #040b14;
+    }
+
+    .btn-disabled-download {
+      background: rgba(51, 65, 85, 0.65);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-weight: 600;
+    }
+
+    .btn-disabled-download:hover {
+      background: rgba(71, 85, 105, 0.75);
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.38);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--muted);
+      padding: 7px 11px;
+      font-size: 0.82rem;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      background: rgba(51, 65, 85, 0.65);
+    }
+
+    .btn-danger {
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--muted);
+      padding: 7px 11px;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-soft);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    input,
+    select,
+    textarea {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 230px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 16px;
+    }
+
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .app-name { font-size: 1.05rem; font-weight: 700; }
-    .cat-badge { font-size: 0.75rem; background: rgba(56,189,248,0.15); color: var(--accent); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-    .app-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
-    .card-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
-    .icon-btns { display: flex; gap: 6px; }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
+    }
+
+    .card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 10px 24px rgba(2, 132, 199, 0.18);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .app-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .cat-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .app-desc {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      min-height: 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.11);
+    }
+
+    .check-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 3px 6px;
+      border-radius: 7px;
+      transition: background 0.15s ease, color 0.15s ease;
+      align-self: flex-start;
+    }
+
+    .check-wrap:hover {
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--text);
+    }
+
+    .check-wrap input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-actions .btn-primary,
+    .card-actions .btn-disabled-download {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--surface);
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
-    .modal-backdrop.open { display: flex; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
     .modal {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 20px; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 12px;
+      background: #131c2e;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
     }
-    .modal h2 { font-size: 1.15rem; margin-bottom: 4px; }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 0.85rem; color: var(--muted); }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
-    .check-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--muted); cursor: pointer; }
+
+    .modal h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
@@ -131,18 +422,18 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "my_format_downloads_hub_v2";
+    const STORAGE_KEY = "my_format_downloads_hub_v9";
     const defaultApps = [
       { id: "1", name: "WinRAR", category: "أدوات وضغط", url: "https://www.win-rar.com/", desc: "أداة ضغط وفك ضغط الملفات الشهيرة" },
       { id: "2", name: "Google Chrome", category: "متصفحات", url: "https://www.google.com/chrome/", desc: "متصفح الإنترنت من جوجل" },
       { id: "3", name: "Brave", category: "متصفحات", url: "https://brave.com/", desc: "متصفح يركز على الخصوصية والسرعة" },
-      { id: "4", name: "Revo Uninstaller", category: "أخرى", url: "", desc: "إزالة البرامج وبقاياها من النظام — أضف الرابط الرسمي هنا" },
-      { id: "5", name: "Technitium MAC Address Changer", category: "شبكات وخصوصية", url: "https://technitium.com/macaddress/", desc: "أداة تغيير عنوان MAC لكروت الشبكة" },
+      { id: "4", name: "Revo Uninstaller", category: "أخرى", url: "https://www.revouninstaller.com/", desc: "إزالة البرامج وبقاياها من النظام" },
+      { id: "5", name: "Technitium MAC Address Changer", category: "شبكات وخصوصية", url: "https://technitium.com/tmac/", desc: "أداة تغيير عنوان MAC لكروت الشبكة" },
       { id: "6", name: "Epic Games", category: "ألعاب وتواصل", url: "https://store.epicgames.com/", desc: "متجر ومشغل ألعاب Epic Games" },
       { id: "7", name: "Discord", category: "ألعاب وتواصل", url: "https://discord.com/", desc: "منصة التواصل الصوتي والكتابي" },
-      { id: "8", name: "Windscribe", category: "شبكات وخصوصية", url: "", desc: "خدمة VPN وخصوصية — أضف الرابط الرسمي هنا" },
-      { id: "9", name: "Windows Update Blocker v1.8", category: "أخرى", url: "", desc: "أداة التحكم بتحديثات ويندوز — أضف الرابط الرسمي هنا" },
-      { id: "10", name: "SteelSeries GG", category: "ألعاب وتواصل", url: "", desc: "برنامج إدارة عتاد وميزات SteelSeries — أضف الرابط الرسمي هنا" }
+      { id: "8", name: "Windscribe", category: "شبكات وخصوصية", url: "https://windscribe.com/", desc: "خدمة VPN وخصوصية" },
+      { id: "9", name: "Windows Update Blocker v1.8", category: "أخرى", url: "https://www.sordum.org/9470/windows-update-blocker-v1-8/", desc: "أداة التحكم بتحديثات ويندوز" },
+      { id: "10", name: "SteelSeries GG", category: "ألعاب وتواصل", url: "https://steelseries.com/en-gb/gg", desc: "برنامج إدارة عتاد وميزات SteelSeries" }
     ];
 
     let apps = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultApps;
@@ -163,14 +454,21 @@
         return matchesCat && matchesQuery;
       });
 
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">لا توجد برامج مطابقة للبحث أو التصنيف الحالي.</div>`;
+        return;
+      }
+
       grid.innerHTML = filtered.map(app => {
         const hasUrl = Boolean(app.url && app.url.trim());
-        const actionBtn = hasUrl
+        const isSelected = selectedIds.has(app.id);
+
+        const primaryAction = hasUrl
           ? `<a class="btn btn-primary" href="${escapeAttr(app.url)}" target="_blank" rel="noopener noreferrer">تحميل</a>`
-          : `<button class="btn" onclick="openModal('${app.id}')">إضافة رابط</button>`;
+          : `<button type="button" class="btn btn-disabled-download" onclick="openModal('${app.id}')">تحميل</button>`;
 
         return `
-        <div class="card">
+        <div class="card ${isSelected ? "selected" : ""}">
           <div>
             <div class="card-top">
               <div class="app-name">${escapeHtml(app.name)}</div>
@@ -178,14 +476,14 @@
             </div>
             <p class="app-desc">${escapeHtml(app.desc || "")}</p>
           </div>
-          <div class="card-actions">
+          <div class="card-footer">
             <label class="check-wrap">
-              <input type="checkbox" ${selectedIds.has(app.id) ? "checked" : ""} onchange="toggleSelect('${app.id}', this.checked)" />
+              <input type="checkbox" ${isSelected ? "checked" : ""} onchange="toggleSelect('${app.id}', this.checked)" />
               تحديد
             </label>
-            <div class="icon-btns">
-              ${actionBtn}
-              <button onclick="openModal('${app.id}')">تعديل</button>
+            <div class="card-actions">
+              ${primaryAction}
+              <button class="btn-ghost" onclick="openModal('${app.id}')">تعديل</button>
               <button class="btn-danger" onclick="deleteApp('${app.id}')">حذف</button>
             </div>
           </div>
@@ -197,6 +495,7 @@
     function toggleSelect(id, checked) {
       if (checked) selectedIds.add(id);
       else selectedIds.delete(id);
+      render();
     }
 
     function openSelected() {
@@ -213,7 +512,7 @@
       if (id) {
         const app = apps.find(a => a.id === id);
         if (!app) return;
-        document.getElementById("modalTitle").textContent = "تعديل برنامج";
+        document.getElementById("modalTitle").textContent = "تعديل بيانات البرنامج";
         document.getElementById("editId").value = app.id;
         document.getElementById("appName").value = app.name;
         document.getElementById("appCategory").value = app.category;
