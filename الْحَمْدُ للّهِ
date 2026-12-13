@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة التحميلات الشخصية - بعد الفورمات</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px; min-height: 100vh; }
+    .container { max-width: 1050px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 1.5rem; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+      transition: 0.15s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    button:hover, .btn:hover { background: var(--card-hover); }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-danger:hover { border-color: var(--danger); color: #fca5a5; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    input, select, textarea {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 12px; border-radius: 8px; font-size: 0.9rem; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .search-box { flex: 1; min-width: 220px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .app-name { font-size: 1.05rem; font-weight: 700; }
+    .cat-badge { font-size: 0.75rem; background: rgba(56,189,248,0.15); color: var(--accent); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .app-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+    .card-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+    .icon-btns { display: flex; gap: 6px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal h2 { font-size: 1.15rem; margin-bottom: 4px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.85rem; color: var(--muted); }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    .check-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--muted); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>بوابة التحميلات الشخصية</h1>
+        <p class="subtitle">جميع برامجك المفضلة في مكان واحد للوصول السريع بعد الفورمات</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn-primary" onclick="openModal()">+ إضافة برنامج</button>
+        <button onclick="openSelected()">فتح المحدد</button>
+        <button onclick="exportData()">تصدير (Backup)</button>
+        <button onclick="document.getElementById('importFile').click()">استيراد</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+      </div>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن برنامج..." oninput="render()" />
+      <select id="categoryFilter" onchange="render()">
+        <option value="ALL">كل التصنيفات</option>
+        <option value="متصفحات">متصفحات</option>
+        <option value="أدوات وضغط">أدوات وضغط</option>
+        <option value="شبكات وخصوصية">شبكات وخصوصية</option>
+        <option value="ألعاب وتواصل">ألعاب وتواصل</option>
+        <option value="أخرى">أخرى</option>
+      </select>
+    </div>
+
+    <div class="grid" id="appsGrid"></div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2 id="modalTitle">إضافة برنامج جديد</h2>
+      <input type="hidden" id="editId" />
+      <div class="field">
+        <label>اسم البرنامج</label>
+        <input type="text" id="appName" placeholder="مثال: Google Chrome" />
+      </div>
+      <div class="field">
+        <label>التصنيف</label>
+        <select id="appCategory">
+          <option value="متصفحات">متصفحات</option>
+          <option value="أدوات وضغط">أدوات وضغط</option>
+          <option value="شبكات وخصوصية">شبكات وخصوصية</option>
+          <option value="ألعاب وتواصل">ألعاب وتواصل</option>
+          <option value="أخرى">أخرى</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>رابط التحميل المباشر</label>
+        <input type="url" id="appUrl" placeholder="https://..." />
+      </div>
+      <div class="field">
+        <label>وصف مختصر (اختياري)</label>
+        <input type="text" id="appDesc" placeholder="مثال: متصفح سريع للإنترنت" />
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeModal()">إلغاء</button>
+        <button class="btn-primary" onclick="saveApp()">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "my_format_downloads_hub_v2";
+    const defaultApps = [
+      { id: "1", name: "WinRAR", category: "أدوات وضغط", url: "https://www.win-rar.com/", desc: "أداة ضغط وفك ضغط الملفات الشهيرة" },
+      { id: "2", name: "Google Chrome", category: "متصفحات", url: "https://www.google.com/chrome/", desc: "متصفح الإنترنت من جوجل" },
+      { id: "3", name: "Brave", category: "متصفحات", url: "https://brave.com/", desc: "متصفح يركز على الخصوصية والسرعة" },
+      { id: "4", name: "Revo Uninstaller", category: "أخرى", url: "", desc: "إزالة البرامج وبقاياها من النظام — أضف الرابط الرسمي هنا" },
+      { id: "5", name: "Technitium MAC Address Changer", category: "شبكات وخصوصية", url: "https://technitium.com/macaddress/", desc: "أداة تغيير عنوان MAC لكروت الشبكة" },
+      { id: "6", name: "Epic Games", category: "ألعاب وتواصل", url: "https://store.epicgames.com/", desc: "متجر ومشغل ألعاب Epic Games" },
+      { id: "7", name: "Discord", category: "ألعاب وتواصل", url: "https://discord.com/", desc: "منصة التواصل الصوتي والكتابي" },
+      { id: "8", name: "Windscribe", category: "شبكات وخصوصية", url: "", desc: "خدمة VPN وخصوصية — أضف الرابط الرسمي هنا" },
+      { id: "9", name: "Windows Update Blocker v1.8", category: "أخرى", url: "", desc: "أداة التحكم بتحديثات ويندوز — أضف الرابط الرسمي هنا" },
+      { id: "10", name: "SteelSeries GG", category: "ألعاب وتواصل", url: "", desc: "برنامج إدارة عتاد وميزات SteelSeries — أضف الرابط الرسمي هنا" }
+    ];
+
+    let apps = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultApps;
+    let selectedIds = new Set();
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const grid = document.getElementById("appsGrid");
+
+      const filtered = apps.filter(app => {
+        const matchesCat = cat === "ALL" || app.category === cat;
+        const matchesQuery = !q || app.name.toLowerCase().includes(q) || (app.desc || "").toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      grid.innerHTML = filtered.map(app => {
+        const hasUrl = Boolean(app.url && app.url.trim());
+        const actionBtn = hasUrl
+          ? `<a class="btn btn-primary" href="${escapeAttr(app.url)}" target="_blank" rel="noopener noreferrer">تحميل</a>`
+          : `<button class="btn" onclick="openModal('${app.id}')">إضافة رابط</button>`;
+
+        return `
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <div class="app-name">${escapeHtml(app.name)}</div>
+              <span class="cat-badge">${escapeHtml(app.category)}</span>
+            </div>
+            <p class="app-desc">${escapeHtml(app.desc || "")}</p>
+          </div>
+          <div class="card-actions">
+            <label class="check-wrap">
+              <input type="checkbox" ${selectedIds.has(app.id) ? "checked" : ""} onchange="toggleSelect('${app.id}', this.checked)" />
+              تحديد
+            </label>
+            <div class="icon-btns">
+              ${actionBtn}
+              <button onclick="openModal('${app.id}')">تعديل</button>
+              <button class="btn-danger" onclick="deleteApp('${app.id}')">حذف</button>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join("");
+    }
+
+    function toggleSelect(id, checked) {
+      if (checked) selectedIds.add(id);
+      else selectedIds.delete(id);
+    }
+
+    function openSelected() {
+      if (selectedIds.size === 0) return alert("حدد برنامجاً واحداً على الأقل أولاً.");
+      const targets = apps.filter(a => selectedIds.has(a.id) && a.url && a.url.trim());
+      if (targets.length === 0) return alert("البرامج المحددة لا تحتوي على روابط بعد.");
+      targets.forEach(a => {
+        window.open(a.url, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    function openModal(id = null) {
+      document.getElementById("modalBackdrop").classList.add("open");
+      if (id) {
+        const app = apps.find(a => a.id === id);
+        if (!app) return;
+        document.getElementById("modalTitle").textContent = "تعديل برنامج";
+        document.getElementById("editId").value = app.id;
+        document.getElementById("appName").value = app.name;
+        document.getElementById("appCategory").value = app.category;
+        document.getElementById("appUrl").value = app.url || "";
+        document.getElementById("appDesc").value = app.desc || "";
+      } else {
+        document.getElementById("modalTitle").textContent = "إضافة برنامج جديد";
+        document.getElementById("editId").value = "";
+        document.getElementById("appName").value = "";
+        document.getElementById("appCategory").value = "متصفحات";
+        document.getElementById("appUrl").value = "";
+        document.getElementById("appDesc").value = "";
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function saveApp() {
+      const id = document.getElementById("editId").value;
+      const name = document.getElementById("appName").value.trim();
+      const category = document.getElementById("appCategory").value;
+      const url = document.getElementById("appUrl").value.trim();
+      const desc = document.getElementById("appDesc").value.trim();
+
+      if (!name) return alert("يرجى إدخال اسم البرنامج.");
+
+      if (id) {
+        apps = apps.map(a => a.id === id ? { ...a, name, category, url, desc } : a);
+      } else {
+        apps.unshift({ id: String(Date.now()), name, category, url, desc });
+      }
+      persist();
+      closeModal();
+      render();
+    }
+
+    function deleteApp(id) {
+      if (!confirm("هل تريد حذف هذا البرنامج من القائمة؟")) return;
+      apps = apps.filter(a => a.id !== id);
+      selectedIds.delete(id);
+      persist();
+      render();
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(apps, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "my-programs-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error();
+          apps = parsed;
+          persist();
+          render();
+          alert("تم استيراد البرامج بنجاح.");
+        } catch {
+          alert("ملف النسخة الاحتياطية غير صالح.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    render();
+  </script>
+</body>
+</html>
